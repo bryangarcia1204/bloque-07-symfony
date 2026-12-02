@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block titulo %}Catálogo · {{ parent() }}{% endblock %}
+
+{% block contenido %}
+    <h1>Catálogo</h1>
+    <p>{{ libros|length }} libros</p>
+    <ul>
+    {% for libro in libros %}
+        <li>
+            {{ libro.titulo }}
+            — {{ libro.autor }} ({{ libro.anio }})
+            {% if libro.ejemplares == 0 %}<em>agotado</em>{% endif %}
+        </li>
+    {% else %}
+        <li>No hay libros.</li>
+    {% endfor %}
+    </ul>
+{% endblock %}

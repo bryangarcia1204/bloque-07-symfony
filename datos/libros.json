@@ -1,0 +1,98 @@
+[
+    {
+        "id": 1,
+        "titulo": "La casa de los relojes",
+        "autor": "Marta Ibáñez",
+        "anio": 1998,
+        "genero": "novela",
+        "ejemplares": 3
+    },
+    {
+        "id": 2,
+        "titulo": "Mapas para perderse",
+        "autor": "Julián Soto",
+        "anio": 2011,
+        "genero": "viajes",
+        "ejemplares": 1
+    },
+    {
+        "id": 3,
+        "titulo": "Cuentos del tranvía",
+        "autor": "Marta Ibáñez",
+        "anio": 1995,
+        "genero": "cuentos",
+        "ejemplares": 2
+    },
+    {
+        "id": 4,
+        "titulo": "Cocina de aprovechamiento",
+        "autor": "Rosa Calvo",
+        "anio": 2019,
+        "genero": "cocina",
+        "ejemplares": 4
+    },
+    {
+        "id": 5,
+        "titulo": "El jardín de invierno",
+        "autor": "Andrés Peña",
+        "anio": 2004,
+        "genero": "novela",
+        "ejemplares": 2
+    },
+    {
+        "id": 6,
+        "titulo": "Robots en la azotea",
+        "autor": "Lucía Marín",
+        "anio": 2021,
+        "genero": "infantil",
+        "ejemplares": 5
+    },
+    {
+        "id": 7,
+        "titulo": "Huertos urbanos",
+        "autor": "Rosa Calvo",
+        "anio": 2016,
+        "genero": "jardinería",
+        "ejemplares": 3
+    },
+    {
+        "id": 8,
+        "titulo": "Álgebra sin miedo",
+        "autor": "Tomás Herrero",
+        "anio": 2014,
+        "genero": "ciencia",
+        "ejemplares": 2
+    },
+    {
+        "id": 9,
+        "titulo": "El último faro",
+        "autor": "Andrés Peña",
+        "anio": 2008,
+        "genero": "novela",
+        "ejemplares": 0
+    },
+    {
+        "id": 10,
+        "titulo": "El tren de la bruma",
+        "autor": "Julián Soto",
+        "anio": 2001,
+        "genero": "cuentos",
+        "ejemplares": 1
+    },
+    {
+        "id": 11,
+        "titulo": "La luna en el pozo",
+        "autor": "Lucía Marín",
+        "anio": 2023,
+        "genero": "infantil",
+        "ejemplares": 4
+    },
+    {
+        "id": 12,
+        "titulo": "Atlas del cielo nocturno",
+        "autor": "Elena Prado",
+        "anio": 2010,
+        "genero": "ciencia",
+        "ejemplares": 1
+    }
+]
