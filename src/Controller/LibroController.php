@@ -4,17 +4,24 @@ namespace App\Controller;
 
 use App\Repository\LibroRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 class LibroController extends AbstractController
 {
     #[Route('/libros', name: 'libro_listado')]
-    public function listado(LibroRepository $repositorio): Response
+    public function listado(Request $request, LibroRepository $repositorio): Response
     {
-        $libros = $repositorio->findBy([], ['titulo' => 'ASC']);
+        $q = trim($request->query->get('q', ''));
 
-        return $this->render('libro/listado.html.twig', ['libros' => $libros]);
+        if ($q === '') {
+            $libros = $repositorio->findBy([], ['titulo' => 'ASC']);
+        } else {
+            $libros = $repositorio->buscar($q);
+        }
+
+        return $this->render('libro/listado.html.twig', ['libros' => $libros, 'q' => $q]);
     }
 
     #[Route('/libros/{id}', name: 'libro_ficha', requirements: ['id' => '\d+'])]

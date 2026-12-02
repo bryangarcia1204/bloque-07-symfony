@@ -15,4 +15,17 @@ class LibroRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Libro::class);
     }
+
+    /**
+     * @return Libro[]
+     */
+    public function buscar(string $texto): array
+    {
+        return $this->createQueryBuilder('l')
+            ->where('l.titulo LIKE :texto OR l.autor LIKE :texto')
+            ->setParameter('texto', '%' . $texto . '%')
+            ->orderBy('l.titulo')
+            ->getQuery()
+            ->getResult();
+    }
 }

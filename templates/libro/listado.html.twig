@@ -4,6 +4,11 @@
 
 {% block contenido %}
     <h1>Libros</h1>
+    <form method="get" action="{{ path('libro_listado') }}">
+        <label for="q">Título o autor</label>
+        <input type="search" id="q" name="q" value="{{ q|default('') }}">
+        <button type="submit">Buscar</button>
+    </form>
     <p>{{ libros|length }} libros</p>
     <table>
         <thead>
