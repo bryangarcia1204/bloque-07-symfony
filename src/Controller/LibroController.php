@@ -71,4 +71,29 @@ class LibroController extends AbstractController
             'encabezado' => 'Añadir libro',
         ]);
     }
+
+    #[Route('/libros/{id}/editar', name: 'libro_editar', requirements: ['id' => '\d+'])]
+    public function editar(int $id, Request $request, LibroRepository $repositorio, EntityManagerInterface $em): Response
+    {
+        $libro = $repositorio->find($id);
+
+        if ($libro === null) {
+            throw $this->createNotFoundException("No hay ningún libro con el id $id");
+        }
+
+        $form = $this->createForm(LibroType::class, $libro);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->flush();
+            $this->addFlash('exito', 'Libro actualizado: ' . $libro->getTitulo());
+
+            return $this->redirectToRoute('libro_ficha', ['id' => $libro->getId()]);
+        }
+
+        return $this->render('libro/formulario.html.twig', [
+            'form' => $form,
+            'encabezado' => 'Editar «' . $libro->getTitulo() . '»',
+        ]);
+    }
 }
