@@ -1,0 +1,194 @@
+/* Biblioteca del barrio — hoja de estilos */
+:root {
+    --papel: #f7f3ea;
+    --tinta: #2b2622;
+    --suave: #6f665c;
+    --linea: #ddd3c2;
+    --acento: #8a3b12;
+    --acento-claro: #f3e2d3;
+    --ok: #2f6b3a;
+    --ok-fondo: #e3f0e1;
+    --error: #a12a2a;
+    --error-fondo: #fbe6e3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--papel);
+    color: var(--tinta);
+    font: 17px/1.6 Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+}
+
+a { color: var(--acento); }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Cabecera y menú */
+.cabecera {
+    border-bottom: 3px double var(--linea);
+    background: #fffdf8;
+}
+.cabecera-dentro, main, .pie {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+.cabecera-dentro {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+.marca {
+    font-size: 1.35rem;
+    font-weight: bold;
+    letter-spacing: .02em;
+    color: var(--tinta);
+    text-decoration: none;
+}
+.marca span { color: var(--acento); }
+nav a {
+    margin-left: 1rem;
+    font-family: system-ui, sans-serif;
+    font-size: .95rem;
+    text-decoration: none;
+    color: var(--suave);
+}
+nav a:hover, nav a[aria-current="page"] { color: var(--acento); }
+
+main { padding-top: 2rem; padding-bottom: 3rem; min-height: 60vh; }
+
+h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+}
+
+/* Mensajes flash */
+.aviso {
+    background: var(--ok-fondo);
+    color: var(--ok);
+    border-left: 4px solid var(--ok);
+    padding: .6rem 1rem;
+    margin: 0 0 1.5rem;
+    font-family: system-ui, sans-serif;
+    font-size: .95rem;
+}
+
+/* Portada */
+.portada-datos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+}
+.portada-datos li {
+    flex: 1 1 180px;
+    background: #fffdf8;
+    border: 1px solid var(--linea);
+    padding: 1rem 1.25rem;
+}
+.portada-datos strong { display: block; font-size: 2rem; color: var(--acento); }
+.resumen { color: var(--suave); font-style: italic; }
+.boton, button {
+    display: inline-block;
+    background: var(--acento);
+    color: #fff;
+    border: 0;
+    padding: .55rem 1.2rem;
+    font: 600 .95rem system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+.boton:hover, button:hover { background: #6d2e0e; }
+
+/* Buscador */
+.buscador { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+.buscador label { font-family: system-ui, sans-serif; font-size: .9rem; color: var(--suave); }
+input[type="search"], input[type="text"], input[type="number"] {
+    font: inherit;
+    padding: .45rem .6rem;
+    border: 1px solid var(--linea);
+    background: #fff;
+    min-width: 16rem;
+}
+input:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+
+/* Listado */
+.contador { color: var(--suave); font-family: system-ui, sans-serif; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; background: #fffdf8; }
+th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--linea); }
+th {
+    font: 600 .8rem system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--suave);
+    background: var(--acento-claro);
+}
+tbody tr:hover { background: #fbf6ec; }
+td.numero, th.numero { text-align: right; font-variant-numeric: tabular-nums; }
+.etiqueta {
+    font: .8rem system-ui, sans-serif;
+    background: var(--acento-claro);
+    padding: .1rem .5rem;
+    text-decoration: none;
+}
+em.agotado {
+    font: 600 .75rem system-ui, sans-serif;
+    font-style: normal;
+    text-transform: uppercase;
+    color: var(--error);
+    background: var(--error-fondo);
+    padding: .1rem .45rem;
+    margin-left: .35rem;
+}
+
+/* Ficha */
+dl.ficha {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: .4rem 1.5rem;
+    background: #fffdf8;
+    border: 1px solid var(--linea);
+    padding: 1.25rem 1.5rem;
+    max-width: 560px;
+}
+dl.ficha dt { font: 600 .85rem system-ui, sans-serif; color: var(--suave); }
+dl.ficha dd { margin: 0; }
+.acciones { margin-top: 1.25rem; font-family: system-ui, sans-serif; }
+
+/* Formulario (form_widget) */
+form[name="libro"] > div > div { margin-bottom: 1rem; }
+form[name="libro"] label {
+    display: block;
+    font: 600 .85rem system-ui, sans-serif;
+    margin-bottom: .25rem;
+}
+form[name="libro"] ul {
+    list-style: none;
+    margin: 0 0 .3rem;
+    padding: 0;
+    color: var(--error);
+    font: .85rem system-ui, sans-serif;
+}
+input[aria-invalid="true"] { border-color: var(--error); background: var(--error-fondo); }
+
+.pie {
+    border-top: 1px solid var(--linea);
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+    color: var(--suave);
+    font: .85rem system-ui, sans-serif;
+}
+
+@media (max-width: 640px) {
+    nav a { margin: 0 1rem 0 0; }
+    input[type="search"], input[type="text"], input[type="number"] { min-width: 0; width: 100%; }
+    th:nth-child(3), td:nth-child(3) { display: none; }
+}

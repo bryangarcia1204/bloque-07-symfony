@@ -4,6 +4,13 @@
     <h1>Biblioteca del barrio</h1>
     <p>Horario: {{ horario }}</p>
     <p>{{ aviso }}</p>
+
+    <ul class="portada-datos">
+        <li><strong>{{ resumen.titulos }}</strong> títulos</li>
+        <li><strong>{{ resumen.ejemplares }}</strong> ejemplares</li>
+        <li><strong>{{ resumen.agotados }}</strong> agotados</li>
+    </ul>
     <p class="resumen">{{ resumen.titulos }} títulos, {{ resumen.ejemplares }} ejemplares, {{ resumen.agotados }} agotados</p>
-    <p><a href="{{ path('libro_listado') }}">Ver el catálogo de libros</a></p>
+
+    <p><a class="boton" href="{{ path('libro_listado') }}">Ver el catálogo de libros</a></p>
 {% endblock %}

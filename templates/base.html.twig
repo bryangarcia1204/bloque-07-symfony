@@ -2,19 +2,30 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block titulo %}Biblioteca del barrio{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/biblioteca.css') }}">
 </head>
 <body>
-    <nav>
-        <a href="{{ path('inicio') }}">Inicio</a> ·
-        <a href="{{ path('libro_listado') }}">Libros</a> ·
-        <a href="{{ path('libro_nuevo') }}">Añadir libro</a>
-    </nav>
+    <header class="cabecera">
+        <div class="cabecera-dentro">
+            <a class="marca" href="{{ path('inicio') }}">Biblioteca <span>del barrio</span></a>
+            {% set ruta = app.request.attributes.get('_route') %}
+            <nav>
+                <a href="{{ path('inicio') }}"{% if ruta == 'inicio' %} aria-current="page"{% endif %}>Inicio</a>
+                <a href="{{ path('libro_listado') }}"{% if ruta in ['libro_listado', 'libro_genero', 'libro_ficha'] %} aria-current="page"{% endif %}>Libros</a>
+                <a href="{{ path('libro_nuevo') }}"{% if ruta == 'libro_nuevo' %} aria-current="page"{% endif %}>Añadir libro</a>
+            </nav>
+        </div>
+    </header>
     <main>
         {% for mensaje in app.flashes('exito') %}
             <p class="aviso">{{ mensaje }}</p>
         {% endfor %}
         {% block contenido %}{% endblock %}
     </main>
+    <footer class="pie">
+        Biblioteca del barrio · Fundamentos de programación web · Bloque 7 (Symfony)
+    </footer>
 </body>
 </html>

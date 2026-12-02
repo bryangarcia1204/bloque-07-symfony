@@ -4,23 +4,24 @@
 
 {% block contenido %}
     <h1>Libros{% if genero is defined %} de {{ genero }}{% endif %}</h1>
-    <form method="get" action="{{ path('libro_listado') }}">
+    <form class="buscador" method="get" action="{{ path('libro_listado') }}">
         <label for="q">Título o autor</label>
         <input type="search" id="q" name="q" value="{{ q|default('') }}">
         <button type="submit">Buscar</button>
+        {% if q|default('') != '' or genero is defined %}<a href="{{ path('libro_listado') }}">Ver todos</a>{% endif %}
     </form>
-    <p>{{ libros|length }} libros</p>
+    <p class="contador">{{ libros|length }} libros</p>
     <table>
         <thead>
-            <tr><th>Título</th><th>Autor</th><th>Año</th><th>Género</th></tr>
+            <tr><th>Título</th><th>Autor</th><th class="numero">Año</th><th>Género</th></tr>
         </thead>
         <tbody>
         {% for libro in libros %}
             <tr>
-                <td><a href="{{ path('libro_ficha', {id: libro.id}) }}">{{ libro.titulo }}</a></td>
+                <td><a href="{{ path('libro_ficha', {id: libro.id}) }}">{{ libro.titulo }}</a>{% if libro.ejemplares == 0 %}<em class="agotado">agotado</em>{% endif %}</td>
                 <td>{{ libro.autor }}</td>
-                <td>{{ libro.anio }}</td>
-                <td><a href="{{ path('libro_genero', {genero: libro.genero}) }}">{{ libro.genero }}</a></td>
+                <td class="numero">{{ libro.anio }}</td>
+                <td><a class="etiqueta" href="{{ path('libro_genero', {genero: libro.genero}) }}">{{ libro.genero }}</a></td>
             </tr>
         {% else %}
             <tr><td colspan="4">No hay libros.</td></tr>

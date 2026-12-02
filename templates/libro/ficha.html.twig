@@ -4,13 +4,13 @@
 
 {% block contenido %}
     <h1>{{ libro.titulo }}</h1>
-    <dl>
+    <dl class="ficha">
         <dt>Autor</dt><dd>{{ libro.autor }}</dd>
         <dt>Año</dt><dd>{{ libro.anio }}</dd>
-        <dt>Género</dt><dd>{{ libro.genero }}</dd>
-        <dt>Ejemplares</dt><dd>{{ libro.ejemplares }}{% if libro.ejemplares == 0 %} <em>(agotado)</em>{% endif %}</dd>
+        <dt>Género</dt><dd><a href="{{ path('libro_genero', {genero: libro.genero}) }}">{{ libro.genero }}</a></dd>
+        <dt>Ejemplares</dt><dd>{{ libro.ejemplares }}{% if libro.ejemplares == 0 %} <em class="agotado">agotado</em>{% endif %}</dd>
     </dl>
-    <p>
+    <p class="acciones">
         <a href="{{ path('libro_editar', {id: libro.id}) }}">Editar</a> ·
         <a href="{{ path('libro_listado') }}">← Volver al listado</a>
     </p>
