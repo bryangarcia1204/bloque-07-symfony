@@ -13,6 +13,7 @@ class InicioController extends AbstractController
     {
         return $this->render('inicio/index.html.twig', [
             'horario' => 'De lunes a viernes, de 10 a 20 h',
+            'aviso' => '<b>Cerrado</b> el 24 de diciembre',
         ]);
     }
 }
