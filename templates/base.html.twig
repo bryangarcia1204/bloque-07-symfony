@@ -11,6 +11,9 @@
         <a href="{{ path('libro_nuevo') }}">Añadir libro</a>
     </nav>
     <main>
+        {% for mensaje in app.flashes('exito') %}
+            <p class="aviso">{{ mensaje }}</p>
+        {% endfor %}
         {% block contenido %}{% endblock %}
     </main>
 </body>

@@ -61,6 +61,7 @@ class LibroController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $em->persist($libro);
             $em->flush();
+            $this->addFlash('exito', 'Libro guardado: ' . $libro->getTitulo());
 
             return $this->redirectToRoute('libro_ficha', ['id' => $libro->getId()]);
         }
