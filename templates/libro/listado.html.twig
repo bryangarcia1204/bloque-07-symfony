@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block titulo %}Libros · {{ parent() }}{% endblock %}
+
+{% block contenido %}
+    <h1>Libros</h1>
+    <p>{{ libros|length }} libros</p>
+    <table>
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>Año</th></tr>
+        </thead>
+        <tbody>
+        {% for libro in libros %}
+            <tr>
+                <td>{{ libro.titulo }}</td>
+                <td>{{ libro.autor }}</td>
+                <td>{{ libro.anio }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="3">No hay libros.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
