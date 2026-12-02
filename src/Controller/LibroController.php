@@ -35,4 +35,16 @@ class LibroController extends AbstractController
 
         return $this->render('libro/ficha.html.twig', ['libro' => $libro]);
     }
+
+    #[Route('/libros/genero/{genero}', name: 'libro_genero')]
+    public function genero(string $genero, LibroRepository $repositorio): Response
+    {
+        $libros = $repositorio->findBy(['genero' => $genero], ['anio' => 'DESC']);
+
+        return $this->render('libro/listado.html.twig', [
+            'libros' => $libros,
+            'q' => '',
+            'genero' => $genero,
+        ]);
+    }
 }

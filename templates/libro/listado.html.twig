@@ -3,7 +3,7 @@
 {% block titulo %}Libros · {{ parent() }}{% endblock %}
 
 {% block contenido %}
-    <h1>Libros</h1>
+    <h1>Libros{% if genero is defined %} de {{ genero }}{% endif %}</h1>
     <form method="get" action="{{ path('libro_listado') }}">
         <label for="q">Título o autor</label>
         <input type="search" id="q" name="q" value="{{ q|default('') }}">
@@ -12,7 +12,7 @@
     <p>{{ libros|length }} libros</p>
     <table>
         <thead>
-            <tr><th>Título</th><th>Autor</th><th>Año</th></tr>
+            <tr><th>Título</th><th>Autor</th><th>Año</th><th>Género</th></tr>
         </thead>
         <tbody>
         {% for libro in libros %}
@@ -20,9 +20,10 @@
                 <td><a href="{{ path('libro_ficha', {id: libro.id}) }}">{{ libro.titulo }}</a></td>
                 <td>{{ libro.autor }}</td>
                 <td>{{ libro.anio }}</td>
+                <td><a href="{{ path('libro_genero', {genero: libro.genero}) }}">{{ libro.genero }}</a></td>
             </tr>
         {% else %}
-            <tr><td colspan="3">No hay libros.</td></tr>
+            <tr><td colspan="4">No hay libros.</td></tr>
         {% endfor %}
         </tbody>
     </table>
