@@ -16,4 +16,16 @@ class LibroController extends AbstractController
 
         return $this->render('libro/listado.html.twig', ['libros' => $libros]);
     }
+
+    #[Route('/libros/{id}', name: 'libro_ficha', requirements: ['id' => '\d+'])]
+    public function ficha(int $id, LibroRepository $repositorio): Response
+    {
+        $libro = $repositorio->find($id);
+
+        if ($libro === null) {
+            throw $this->createNotFoundException("No hay ningún libro con el id $id");
+        }
+
+        return $this->render('libro/ficha.html.twig', ['libro' => $libro]);
+    }
 }

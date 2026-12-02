@@ -12,7 +12,7 @@
         <tbody>
         {% for libro in libros %}
             <tr>
-                <td>{{ libro.titulo }}</td>
+                <td><a href="{{ path('libro_ficha', {id: libro.id}) }}">{{ libro.titulo }}</a></td>
                 <td>{{ libro.autor }}</td>
                 <td>{{ libro.anio }}</td>
             </tr>
