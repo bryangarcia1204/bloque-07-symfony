@@ -2,7 +2,10 @@
 
 namespace App\Controller;
 
+use App\Entity\Libro;
+use App\Form\LibroType;
 use App\Repository\LibroRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -45,6 +48,26 @@ class LibroController extends AbstractController
             'libros' => $libros,
             'q' => '',
             'genero' => $genero,
+        ]);
+    }
+
+    #[Route('/libros/nuevo', name: 'libro_nuevo')]
+    public function nuevo(Request $request, EntityManagerInterface $em): Response
+    {
+        $libro = new Libro();
+        $form = $this->createForm(LibroType::class, $libro);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $em->persist($libro);
+            $em->flush();
+
+            return $this->redirectToRoute('libro_ficha', ['id' => $libro->getId()]);
+        }
+
+        return $this->render('libro/formulario.html.twig', [
+            'form' => $form,
+            'encabezado' => 'Añadir libro',
         ]);
     }
 }
